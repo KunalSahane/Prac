@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment-9</title>
+    <script>
+        function validate() {
+            var firstName = document.form1.fname.value.trim();
+            var lastName = document.form1.lname.value.trim();
+            var email = document.form1.usrname1.value.trim();
+            var password = document.form1.usrpassword.value;
+            var genderMale = document.form1.option[0].checked;
+            var genderFemale = document.form1.option[1].checked;
+            var mobile = document.form1.usrmobile.value.trim();
+
+            // First Name validation
+            if (firstName === "") {
+                alert("First Name is required.");
+                document.form1.fname.focus();
+                return false;
+            }
+
+            // Last Name validation
+            if (lastName === "") {
+                alert("Last Name is required.");
+                document.form1.lname.focus();
+                return false;
+            }
+
+            // Email validation
+            if (email === "" || !email.endsWith("@gmail.com")) {
+                alert("Please enter a valid Gmail address ending with '@gmail.com'.");
+                document.form1.usrname1.focus();
+                return false;
+            }
+
+            // Password validation
+            if (password.length < 8) {
+                alert("Password must be 8 characters long.");
+                document.form1.usrpassword.focus();
+                return false;
+            }
+
+            // Gender validation
+            if (!genderMale && !genderFemale) {
+                alert("Please select your gender.");
+                return false;
+            }
+
+            // Mobile number validation
+            if (mobile === "" || isNaN(mobile) || mobile.length !== 10) {
+                alert("Please enter a valid 10-digit mobile number.");
+                document.form1.usrmobile.focus();
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return false; // prevent redirect for testing
+        }
+    </script>
+    
+</head>
+<body>
+    <h2>Sign Up Form</h2>
+    <form name="form1" onsubmit="return validate()">
+        <label>First Name</label><br>
+        <input type="text" name="fname" placeholder="Enter First Name"><br><br>
+
+        <label>Last Name</label><br>
+        <input type="text" name="lname" placeholder="Enter Last Name"><br><br>
+
+        <label for="usrname1">Email</label><br>
+        <input type="text" id="usrname1" name="usrname1" placeholder="Enter Email here"><br><br>
+
+        <label for="usrpassword">Password</label><br>
+        <input type="password" id="usrpassword" name="usrpassword" placeholder="Enter Password"><br><br>
+
+        Gender<br>
+        <input type="radio" name="option" value="male"> Male
+        <input type="radio" name="option" value="female"> Female<br><br>
+
+        <label for="usrmobile">Mobile Number</label><br>
+        <input type="text" id="usrmobile" name="usrmobile" placeholder="Mobile Number here"><br><br>
+
+        <input type="submit" name="s1" value="Submit">
+    </form>
+</body>
+</html>

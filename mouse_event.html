@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment-8</title>
+    <script src="script8.js"></script>
+</head>
+<body>
+
+    <script>
+                // Mouseover functions for heading
+        function changeColor1() {
+            document.body.style.backgroundColor = "red";
+        }
+
+        function changeColor2() {
+            document.body.style.backgroundColor = "yellow";
+        }
+
+        // Focus/blur functions for input
+        function myFocusFunction() {
+            document.getElementById("myInput").style.backgroundColor = "lightblue";
+        }
+
+        function myBlurFunction() {
+            document.getElementById("myInput").style.backgroundColor = "white";
+        }
+
+        // Attach focus/blur events after page loads
+        window.onload = function() {
+            var x = document.getElementById("myInput");
+            x.addEventListener("focus", myFocusFunction);
+            x.addEventListener("blur", myBlurFunction);
+        };
+
+    </script>
+
+    <h1 id="head1" onmouseover="changeColor1()" onmouseout="changeColor2()">Experiment-8</h1>
+    <h2>JavaScript program to change background color of Webpage on Mouse Over Event</h2>
+    <p>We are using the <b>onmouseover</b> and <b>onmouseout</b> events to change the background color.</p>
+
+    <form id="myForm">
+        <label for="myInput">Enter something: </label>
+        <input type="text" id="myInput" name="myInput">
+    </form>
+    
+</body>
+</html>

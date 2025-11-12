@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment-7</title>
+</head>
+<body>
+
+    <h1>This is JavaScript Practical Number 7 </h1>
+    <h3>Title: Union, Intersection and Difference of Two sets </h3>
+
+    <script>
+        // Union operation
+        function union(a, b) {
+            let unionSet = new Set(a);
+            for (let i of b) {
+                unionSet.add(i);
+            }
+            return unionSet;
+        }
+
+        // Intersection operation
+        function intersection(a, b) {
+            let intersectionSet = new Set();
+            for (let i of b) {
+                if (a.has(i)) {
+                    intersectionSet.add(i);
+                }
+            }
+            return intersectionSet;
+        }
+
+        // Difference operation
+        function difference(a, b) {
+            let differenceSet = new Set(a);
+            for (let i of b) {
+                differenceSet.delete(i);
+            }
+            return differenceSet;
+        }
+
+        const setA = new Set(['apple', 'mango', 'orange']);
+        const setB = new Set(['grapes', 'apple', 'banana']);
+
+        const unionResult = union(setA, setB);
+        const intersectionResult = intersection(setA, setB);
+        const differenceResult = difference(setA, setB);
+
+        document.write("Union: " + [...unionResult].join(", ") + "<br>");
+        document.write("<br>");
+        document.write("Intersection: " + [...intersectionResult].join(", ") + "<br>");
+        document.write("<br>");
+        document.write("Difference: " + [...differenceResult].join(", ")+ "<br>");
+        
+    </script>
+
+</body>
+</html>

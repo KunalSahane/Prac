@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area Calculator</title>
+</head>
+<body>
+
+    <h2>Calculate Area of Triangle, Rectangle, and Circle</h2>
+
+    <script>
+        // Calculate area of triangle
+        document.write("<h3>Area of Triangle</h3>");
+        let base = parseFloat(prompt("Enter base of Triangle:"));
+        document.write("Base = " + base + "<br>");
+        let height = parseFloat(prompt("Enter height of Triangle:"));
+        document.write("Height = " + height + "<br>");
+        let areaTriangle = 0.5 * base * height;
+        document.write("Area of Triangle = " + areaTriangle + " sq. units<br><br>");
+
+        // Calculate area of rectangle
+        document.write("<h3>Area of Rectangle</h3>");
+        let length = parseFloat(prompt("Enter the length of the Rectangle:"));
+        document.write("Length = " + length + "<br>");
+        let breadth = parseFloat(prompt("Enter the breadth of the Rectangle:"));
+        document.write("Breadth = " + breadth + "<br>");
+        let rectangleArea = length * breadth;
+        document.write("Area of Rectangle = " + rectangleArea + " sq. units<br><br>");
+
+        // Calculate area of circle
+        document.write("<h3>Area of Circle</h3>");
+        let radius = parseFloat(prompt("Enter the radius of the Circle:"));
+        document.write("Radius = " + radius + "<br>");
+        let circleArea = Math.PI * radius * radius;
+        document.write("Area of Circle = " + circleArea.toFixed(2) + " sq. units");
+    </script>
+    
+</body>
+</html>
