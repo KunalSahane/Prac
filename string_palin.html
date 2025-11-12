@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String Operations</title>
+</head>
+<body>
+
+    <h2>String Operations in JavaScript</h2>
+
+    <script>
+        // 1️⃣ Reverse a string using another empty string
+        let str = prompt("Enter a string to reverse:");
+        let reversed = "";
+
+        for (let i = str.length - 1; i >= 0; i--) {
+            reversed += str[i];
+        }
+
+        document.write("Original String: " + str + "<br>");
+        document.write("Reversed String: " + reversed + "<br><br>");
+
+        // 2️⃣ Replace 'red' with 'blue'
+        let colorStr = prompt("Enter a sentence containing the word 'red':");
+        let replacedStr = colorStr.replace(/red/gi, 'blue');
+        document.write("Original String: " + colorStr + "<br>");
+        document.write("After Replacement: " + replacedStr + "<br><br>");
+
+        // 3️⃣ Check if a string is palindrome
+        let palStr = prompt("Enter a string to check palindrome:");
+        document.write("String to check: " + palStr + "<br>");
+        let i = 0;
+        let j = palStr.length - 1;
+        let isPalindrome = true;
+
+        while (i < j) {
+            if (palStr[i] !== palStr[j]) {
+                isPalindrome = false;
+                break;
+            }
+            i++;
+            j--;
+        }
+
+        if (isPalindrome) {
+            document.write(palStr + " is a Palindrome.");
+        } else {
+            document.write(palStr + " is NOT a Palindrome.");
+        }
+    </script>
+
+</body>
+</html>

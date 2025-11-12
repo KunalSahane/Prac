@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Compare Strings</title>
+</head>
+<body>
+    <script>
+        let str1 = prompt("Enter first string:");
+        let str2 = prompt("Enter second string:");
+
+        // Display entered strings
+        document.write("First string: " + str1 + "<br>");
+        document.write("Second string: " + str2 + "<br><br>");
+
+        // Using localeCompare
+        let compare = str1.localeCompare(str2);
+
+        // Direct comparison
+        if (str1 === str2) {
+            document.write("Strings are exactly equal.<br>");
+        } else {
+            document.write("Strings are different.<br>");
+        }
+
+        // Using comparison result
+        if (compare === 0) {
+            document.write("Strings are same (using localeCompare).");
+        } else if (compare < 0) {
+            document.write("First string comes before second.");
+        } else {
+            document.write("First string comes after second.");
+        }
+    </script>
+</body>
+</html>
